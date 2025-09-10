@@ -26,3 +26,10 @@ CSAR-CBSA.xml
 CSAR-CBSA.xml.out
 appscan-config.xml
 appscan-config.xml
+
+# The Zowe user config file should always be excluded from source control
+zowe.config.user.json
+
+# DELETE ME - make changes go away for screen shot purposes
+src/webui/.project
+src/Z-OS-Connect-Customer-Services-Interface/.project

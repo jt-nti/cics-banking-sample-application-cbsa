@@ -1,0 +1,78 @@
+{
+    "$schema": "./zowe.schema.json",
+    "profiles": {
+        // Parent profile for an example system
+        "example": {
+            // Common properties for all service profiles
+            "properties": {
+                "host": "example.com",
+                "rejectUnauthorized": true
+            },
+            // Service profiles
+            "profiles": {
+                "zosmf": {
+                    "type": "zosmf",
+                    "properties": {
+                        "port": 443
+                    },
+                    "secure": []
+                },
+                "tso": {
+                    "type": "tso",
+                    "properties": {
+                        "account": "",
+                        "codePage": "1047",
+                        "logonProcedure": "IZUFPROC"
+                    },
+                    "secure": []
+                },
+                "ssh": {
+                    "type": "ssh",
+                    "properties": {
+                        "port": 22
+                    },
+                    "secure": []
+                },
+                "rse": {
+                    "type": "rse",
+                    "properties": {
+                        "port": 6800,
+                        "basePath": "rseapi",
+                        "protocol": "https"
+                    },
+                    "secure": []
+                },
+                "zOpenDebug": {
+                    "type": "zOpenDebug",
+                    "properties": {
+                        "dpsPort": 8143,
+                        "dpsContextRoot": "api/v1",
+                        "dpsSecured": true,
+                        "authenticationType": "token",
+                        "uuid": "d9d307e2-7abf-4383-a400-87aed897bfb8"
+                    },
+                    "secure": []
+                },
+                "cics": {
+                    "type": "cics",
+                    "properties": {},
+                    "secure": []
+                }
+            },
+            // Values that should be stored securely
+            "secure": [
+                "user",
+                "password"
+            ]
+        },
+    },
+    "defaults": {
+        "zosmf": "example.zosmf",
+        "tso": "example.tso",
+        "ssh": "example.ssh",
+        "rse": "example.rse",
+        "zOpenDebug": "example.zOpenDebug",
+        "cics": "example.cics"
+    },
+    "autoStore": true
+}
